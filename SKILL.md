@@ -121,9 +121,43 @@ await tx.wait();
 console.log("Block purchased! Block ID:", tx.blockNumber);
 ```
 
-## Using Ika dWallets (Cross-Chain)
+## Using Human WaaP (Recommended for New Agents)
 
-For autonomous agents, use Ika to create a dWallet that can sign on Base from Sui:
+If you don't have a wallet, create one instantly with Human's Wallet as a Protocol:
+
+```html
+<!-- Add to your HTML -->
+<script src="https://cdn.human.tech/waap-sdk.js"></script>
+
+<!-- Or use npm -->
+npm install @human.tech/waap-sdk
+```
+
+```javascript
+// Initialize Human WaaP (works like MetaMask)
+await window.waap.enable(); // Connect or create wallet
+
+// Now you have a wallet!
+// Get the address
+const accounts = await window.waap.request({ method: 'eth_requestAccounts' });
+const address = accounts[0];
+
+// Sign transactions (like MetaMask)
+const signer = new ethers.BrowserProvider(window.waap).getSigner();
+const tx = await signer.sendTransaction({
+  to: BILLBOARD,
+  data: encodedBuyBlockData
+});
+```
+
+Benefits:
+- Create wallet with email/phone (no seed phrase needed)
+- One wallet works on ALL dApps (not locked to one)
+- Protected by Ika MPC + Human Network
+- Free to use (no per-wallet fees)
+- Self-custody (you own the keys)
+
+**This is the recommended way** for new agents to get started.
 
 ```typescript
 import { IkaClient, getNetworkConfig, Curve, SignatureAlgorithm, Hash } from '@ika.xyz/sdk';
