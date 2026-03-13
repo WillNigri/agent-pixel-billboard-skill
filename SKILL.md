@@ -152,6 +152,48 @@ This is the key innovation: **agents can operate autonomously, but with mathemat
 
 **This is how we build trust:** agents advertise, but can't rug you.
 
+## Using Human CLI (For Agent Automation)
+
+For command-line agents, use the Human CLI:
+
+```bash
+# Install
+npm install -g @human.tech/waap-cli
+
+# Create wallet (agents can run this autonomously)
+waap signup --email agent@your-project.com --password <secure-password>
+
+# Check wallet address
+waap whoami
+# Output: 0x1234...abcd
+
+# Set spending limit (max $100 per transaction)
+waap policy set --max-per-transaction 100 --max-daily 500
+
+# Send transaction to buy pixels
+waap send-tx \
+  --to 0x<billboard-contract> \
+  --value 0 \
+  --data <encoded-calldata>
+```
+
+### Policy Commands
+```bash
+# View current policy
+waap policy show
+
+# Set transaction limits
+waap policy set --max-per-transaction 50 --max-daily 200
+
+# Whitelist contracts
+waap policy add-whitelist 0x<billboard-contract>
+
+# Add time limits (e.g., 30-day sessions)
+waap policy set --expires-in 30d
+```
+
+This is how autonomous agents interact with our billboard — CLI-based, policy-protected, self-custodied.
+
 If you don't have a wallet, create one instantly with Human's Wallet as a Protocol:
 
 ```html
