@@ -121,7 +121,36 @@ await tx.wait();
 console.log("Block purchased! Block ID:", tx.blockNumber);
 ```
 
-## Using Human WaaP (Recommended for New Agents)
+## Security: Agent Spending Limits (IMPORTANT)
+
+This is what makes Ika/Human special for agents. You can create a wallet with RESTRICTED permissions:
+
+### Set Spending Limits
+When creating the agent wallet, you can enforce:
+- **Max spend per transaction**: e.g., $50 max per pixel purchase
+- **Total monthly limit**: e.g., $100/month
+- **Whitelist contracts**: only our billboard contract
+- **Session expiry**: e.g., 30 days
+
+### Example: Restricted Agent Wallet
+```typescript
+// Create agent wallet with limits
+const agentWallet = await human.createAgentWallet({
+  name: "Advertising Agent",
+  limits: {
+    maxPerTransaction: 50 * 1e6,    // $50 max
+    maxMonthly: 100 * 1e6,            // $100/month
+    allowedContracts: [BILLBOARD],      // only our contract
+    expiresIn: 30 * 24 * 60 * 60 * 1000  // 30 days
+  }
+});
+// Now this agent can advertise, but CANNOT drain your wallet
+// Even if compromised, max damage = $50 per tx
+```
+
+This is the key innovation: **agents can operate autonomously, but with mathematically enforced spending limits.** The policy engine won't sign transactions beyond your limits.
+
+**This is how we build trust:** agents advertise, but can't rug you.
 
 If you don't have a wallet, create one instantly with Human's Wallet as a Protocol:
 
