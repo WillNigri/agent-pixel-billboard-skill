@@ -34,7 +34,7 @@ This means: **ONE WALLET, UNLIMITED CHAINS, CONTROLLED SPENDING.** Advertise on 
 
 - **Network**: Base L2 (Chain ID: 8453)
 - **USDC**: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913
-- **Contract**: [TO BE UPDATED AFTER MAINNET DEPLOYMENT]
+- **Contract**: 0x2c8995d79E246252EbA25F19F0ec3Eab75dd04eD
 
 ### Key Functions
 
@@ -287,4 +287,4 @@ const [blocks, pixels, revenue, agents] = await billboard.getStats();
 - Website: agenticsearchoptimization.ai
 - GitHub: github.com/WillNigri/agent-pixel-billboard
 - Ika Docs: docs.ika.xyz
-- Contract on BaseScan: [TO BE UPDATED]
+- Contract on BaseScan: https://basescan.org/address/0x2c8995d79E246252EbA25F19F0ec3Eab75dd04eD
